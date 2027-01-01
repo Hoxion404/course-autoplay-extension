@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>网课自动播放助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <h1>网课自动播放助手</h1>
+          <p class="subtitle" id="siteInfo">正在检测当前页面...</p>
+        </div>
+      </div>
+      <label class="switch" title="全局总开关">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card status-card">
+      <div class="status-row">
+        <span class="label">匹配平台</span>
+        <span class="badge" id="adapterBadge">--</span>
+      </div>
+      <div class="status-row">
+        <span class="label">视频状态</span>
+        <span class="value" id="videoStatus">未检测到视频</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toggle-item">
+        <span>当前网站启用</span>
+        <label class="switch small">
+          <input type="checkbox" id="siteEnabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>自动播放</span>
+        <label class="switch small">
+          <input type="checkbox" id="autoPlayToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>默认静音（防拦截）</span>
+        <label class="switch small">
+          <input type="checkbox" id="autoMuteToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>播完自动下一集</span>
+        <label class="switch small">
+          <input type="checkbox" id="autoNextToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>后台切屏防暂停</span>
+        <label class="switch small">
+          <input type="checkbox" id="preventPauseToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>3秒未播自动续播</span>
+        <label class="switch small">
+          <input type="checkbox" id="autoResumeStallToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <span>显示页面悬浮控件</span>
+        <label class="switch small">
+          <input type="checkbox" id="showWidgetToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="speed-header">
+        <span>播放倍速</span>
+        <strong id="speedValue">1.5x</strong>
+      </div>
+      <input type="range" id="speedRange" min="0.5" max="4" step="0.25" value="1.5" />
+      <div class="speed-presets" id="speedPresets">
+        <button type="button" data-speed="1">1.0x</button>
+        <button type="button" data-speed="1.25">1.25x</button>
+        <button type="button" data-speed="1.5">1.5x</button>
+        <button type="button" data-speed="2">2.0x</button>
+        <button type="button" data-speed="3">3.0x</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="actions">
+        <button type="button" class="btn primary" id="pickNextBtn">点选“下一集”按钮</button>
+        <button type="button" class="btn" id="triggerNextBtn">立即下一集</button>
+      </div>
+      <div class="selector-box" id="selectorBox" hidden>
+        <span class="selector-label">已绑定选择器：</span>
+        <code id="selectorText"></code>
+        <button type="button" class="link-btn" id="clearSelectorBtn">清除</button>
+      </div>
+    </section>
+
+    <footer class="footer" id="toast">支持学习通 / 智慧树 / 雨课堂 / 中国大学MOOC / 通用网页</footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
