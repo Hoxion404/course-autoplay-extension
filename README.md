@@ -1,20 +1,40 @@
-# 网课自动播放助手 (Course AutoPlay)
+# Course AutoPlay
 
-适用于 Chrome（Manifest V3）的网课自动播放扩展，内置国内主流网课平台适配与通用 HTML5 网页支持。
+English · [简体中文](README_CN.md)
 
-## 核心功能
+Course AutoPlay is a Chrome extension that starts course videos, remembers your playback speed, and opens the next lesson when a video ends. The controls are in Simplified Chinese.
 
-- **多平台内置适配**：超星学习通、智慧树/知到、雨课堂、中国大学MOOC，以及通用 HTML5 视频模式。
-- **跨 `iframe` 视频检测**：支持嵌套在 `iframe` 中的视频播放器（如学习通课程页）。
-- **自动播放 & 默认静音**：自动触发播放，遇到浏览器有声自动播放拦截时自动静音续播。
-- **自定义倍速并持久化**：支持 `0.5x ~ 4.0x` 调节并自动记忆，防止播放器切集后重置倍速。
-- **后台切屏防暂停**：在页面主世界保持 `visibilityState` 可见，并自动恢复非手动触发的意外暂停（手动点击暂停不会被强行恢复）。
-- **播完自动下一集 & 按钮点选器**：内置各平台下一集规则；如遇平台改版或小众网站，可点击“点选下一集按钮”在页面上直接点选并按域名记忆。
-- **双交互界面**：Chrome 工具栏 Popup 弹窗 + 页面内 Shadow DOM 可拖拽/可折叠悬浮控件。
+It includes site rules for Chaoxing (学习通), Zhihuishu (智慧树 / 知到), Rain Classroom (雨课堂), and China University MOOC (中国大学 MOOC). On other sites it looks for HTML5 video players, including players embedded in frames.
 
-## 安装方法（开发者模式）
+## Install in Chrome
 
-1. 打开 Chrome 浏览器，在地址栏输入 `chrome://extensions/` 并回车。
-2. 打开右上角的 **开发者模式** 开关。
-3. 点击左上角 **加载已解压的扩展程序**，选择本插件所在文件夹（包含 `manifest.json` 的目录）。
-4. 打开任意网课页面即可生效；点击右上角扩展图标可打开完整设置面板。
+1. [Download the source ZIP](https://github.com/Hoxion404/course-autoplay-extension/archive/refs/heads/main.zip) and extract it to a folder you plan to keep.
+2. Open `chrome://extensions/`, turn on **Developer mode**, and click **Load unpacked**.
+3. Select the folder that directly contains `manifest.json`. Refresh any course tabs you already had open.
+
+## Set up playback
+
+Open a lesson and click the extension icon to check the detected platform and video status. By default, videos start **muted at 1.5×**. Use the floating panel or the toolbar popup to adjust playback.
+
+| Control | What it does |
+| --- | --- |
+| 当前网站启用 | Turn the extension on or off for the current site. |
+| 默认静音（防拦截） | Start muted. If you turn this off, Chrome may require a click before playback starts. |
+| 播放倍速 | Choose 0.5× to 4× in 0.25× steps. Some players limit the available speed. |
+| 后台切屏防暂停 | Try to keep playback running when you switch tabs. |
+| 3秒未播自动续播 | Retry playback after about three seconds without progress. |
+| 播完自动下一集 | Try to open the next lesson two seconds after the video ends. |
+
+## Teach the extension where to click
+
+If a lesson ends and the next one never opens, bind the site's own navigation button.
+
+1. In the popup, click **点选“下一集”按钮**.
+2. Click the page's **Next lesson** button, or press **Esc** to cancel.
+3. When you're ready to leave the current lesson, click **立即下一集** to test the binding. If the site changes its layout, click **清除** and pick the button again.
+
+## Permissions and privacy
+
+The extension requests access to all sites so it can find videos in embedded frames and on sites without built-in rules. **Tabs** and **scripting** let the popup communicate with the current page and inject playback controls. Chrome's **storage.sync** stores preferences and site-specific button selectors, which may sync across browsers signed in to the same account.
+
+To limit access, open the extension's **Details** page in Chrome and change **Site access**. Embedded players may need access to a separate domain. If a page behaves unexpectedly, turn off background playback protection and reload it. Follow your course provider's rules. Playback alone does not guarantee course credit.
